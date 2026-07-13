@@ -1,0 +1,54 @@
+<?php
+
+namespace App\Repositories;
+
+use App\Models\{ModelName};
+use App\DTO\{ModelName}DTO;
+
+class {ModelName}Repository
+{
+    public function getAll()
+    {
+        return {ModelName}::all();
+    }
+
+    public function create({ModelName}DTO $dto)
+    {
+        return {ModelName}::create((array) $dto);
+    }
+
+    /**
+     * Create from a plain array (used when file paths are already resolved).
+     */
+    public function createFromArray(array $data)
+    {
+        return {ModelName}::create($data);
+    }
+
+    public function findById(int $id)
+    {
+        return {ModelName}::findOrFail($id);
+    }
+
+    public function update(int $id, {ModelName}DTO $dto)
+    {
+        $model = {ModelName}::findOrFail($id);
+        $model->update(array_filter((array) $dto, fn($val) => !is_null($val)));
+        return $model;
+    }
+
+    /**
+     * Update from a plain array (used when file paths are already resolved).
+     */
+    public function updateFromArray(int $id, array $data)
+    {
+        $model = {ModelName}::findOrFail($id);
+        $model->update($data);
+        return $model->fresh();
+    }
+
+    public function delete(int $id)
+    {
+        return {ModelName}::findOrFail($id)->delete();
+    }
+}

@@ -1,0 +1,17 @@
+<?php
+
+namespace App\DTO;
+
+readonly class {ModelName}DTO
+{
+    public function __construct(
+        {DtoProperties}
+    ) {}
+
+    public static function fromRequest($request): self
+    {
+        return new self(
+            {DtoAssignments}
+        );
+    }
+}

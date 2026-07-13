@@ -1,0 +1,43 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Services\{ModelName}Service;
+use App\Http\Requests\{ModelName}\Store{ModelName}Request;
+use App\Http\Requests\{ModelName}\Update{ModelName}Request;
+use App\DTO\{ModelName}DTO;
+
+class {ModelName}Controller extends Controller
+{
+    protected ${ModelName}Service;
+
+    public function __construct({ModelName}Service ${ModelName}Service)
+    {
+        $this->{ModelName}Service = ${ModelName}Service;
+    }
+
+    public function index()
+    {
+        return $this->{ModelName}Service->getAll();
+    }
+
+    public function store(Store{ModelName}Request $request)
+    {
+        return $this->{ModelName}Service->create({ModelName}DTO::fromRequest($request));
+    }
+
+    public function show($id)
+    {
+        return $this->{ModelName}Service->findById($id);
+    }
+
+    public function update($id, Update{ModelName}Request $request)
+    {
+        return $this->{ModelName}Service->update($id, {ModelName}DTO::fromRequest($request));
+    }
+
+    public function destroy($id)
+    {
+        return $this->{ModelName}Service->delete($id);
+    }
+}
